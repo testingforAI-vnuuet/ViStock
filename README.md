@@ -1,99 +1,99 @@
 # ViSecRAG
 
-## Giới thiệu
+## Introduction
 
-**ViSecRAG** là một hệ thống Retrieval-Augmented Generation (RAG) được thiết kế để xử lý và truy xuất thông tin bảo mật với tiếng Việt. Dự án tích hợp các kỹ thuật tiên tiến về chunking dữ liệu, tìm kiếm ngữ nghĩa, và tạo phản hồi thông qua mô hình AI.
+**ViSecRAG** is a Retrieval-Augmented Generation (RAG) system designed to process and retrieve security-related information in Vietnamese. The project integrates advanced techniques for data chunking, semantic search, and response generation through AI models.
 
-### Kiến trúc hệ thống
+### System Architecture
 
-Hệ thống RAG gồm hai thành phần chính:
-- **Knowledge Base Construction (KBC)**: Xây dựng cơ sở tri thức từ các tài liệu đầu vào (txt, pdf, docx)
-- **Question Answering Engine (QA Engine)**: Trả lời câu hỏi dựa trên thông tin đã truy xuất
+The RAG system consists of two main components:
+- **Knowledge Base Construction (KBC)**: Build a knowledge base from input documents (txt, pdf, docx)
+- **Question Answering Engine (QA Engine)**: Answer questions based on retrieved information
 
-Quy trình xử lý dữ liệu:
-1. **Chunking**: Chia nhỏ tài liệu dài thành các đoạn ngắn, mỗi đoạn chứa một ý chính
-2. **Tokenization**: Xử lý phân từ tiếng Việt và cải thiện chất lượng embedding
-3. **Retrieval**: Tìm kiếm thông tin liên quan
-4. **Generation**: Tạo phản hồi dựa trên tài liệu truy xuất
+Data processing pipeline:
+1. **Chunking**: Break long documents into short segments, each containing a main idea
+2. **Tokenization**: Process Vietnamese word segmentation and improve embedding quality
+3. **Retrieval**: Search for relevant information
+4. **Generation**: Generate responses based on retrieved documents
 
 ![Framework Architecture](figure/framework.png)
 
-## Tính năng chính
+## Key Features
 
-- **Xử lý dữ liệu**: Chunking thông minh sử dụng semantic_chunkers
-- **Lưu trữ vectơ**: Tích hợp Weaviate cho lưu trữ dữ liệu có cấu trúc
-- **Xử lý tiếng Việt**: Hỗ trợ xử lý ngôn ngữ tiếng Việt với UnderTheSea
-- **Mô hình tùy chỉnh**: Pipeline fine-tuning cho embedding và reranking models
-- **API Client**: Giao diện client để tương tác với hệ thống
+- **Data Processing**: Intelligent chunking using semantic_chunkers
+- **Vector Storage**: Weaviate integration for structured data storage
+- **Vietnamese Processing**: Support for Vietnamese natural language processing with UnderTheSea
+- **Custom Models**: Fine-tuning pipeline for embedding and reranking models
+- **API Client**: Client interface for system interaction
 
-## Cấu trúc dự án
+## Project Structure
 
 ```
 ViSecRAG/
 ├── README.md                      
-├── figure/                         # Hình ảnh và tài liệu minh họa
+├── figure/                         # Images and illustration documents
 └── src/
     ├── finetuning_pipeline/
-    │   ├── finetune_biencoder_model.ipynb   # Fine-tuning mô hình embedding
-    │   └── finetune_crossencoder_model.ipynb   # Fine-tuning mô hình reranking
+    │   ├── finetune_biencoder_model.ipynb   # Fine-tune embedding model
+    │   └── finetune_crossencoder_model.ipynb   # Fine-tune reranking model
     └── rag_pipeline/
-        ├── main.py                 # Điểm vào chính của hệ thống
-        ├── config.py               # Cấu hình hệ thống
-        ├── client.py               # Client để giao tiếp với Weaviate
-        ├── chunking.py             # Xử lý chia nhỏ tài liệu
-        ├── retrieval.py            # Module tìm kiếm thông tin
-        ├── generation.py           # Module tạo phản hồi
-        ├── tokenization.py         # Xử lý tokenization
-        ├── requirement.txt         # Danh sách thư viện phụ thuộc
-        ├── test.ipynb              # Test và démonstration hệ thống
-        └── ViSecRAG.ipynb          # Notebook chính của hệ thống
+        ├── main.py                 # Main system entry point
+        ├── config.py               # System configuration
+        ├── client.py               # Client for Weaviate communication
+        ├── chunking.py             # Document chunking processing
+        ├── retrieval.py            # Information retrieval module
+        ├── generation.py           # Response generation module
+        ├── tokenization.py         # Tokenization processing
+        ├── requirement.txt         # List of dependencies
+        ├── test.ipynb              # System testing and demonstration
+        └── ViSecRAG.ipynb          # Main system notebook
 ```
 
-## 🚀 Hướng dẫn cài đặt
+## 🚀 Installation Guide
 
-### Yêu cầu hệ thống
+### System Requirements
 - Python 3.8+
-- Weaviate instance (local hoặc cloud)
+- Weaviate instance (local or cloud)
 
-### Cài đặt thư viện
+### Install Libraries
 
 ```bash
 cd src/rag
 pip install -r requirement.txt
 ```
 
-### Các thư viện chính
-- **semantic_chunkers**: Chia nhỏ tài liệu theo ngữ nghĩa
-- **weaviate-client**: Client để kết nối Weaviate database
-- **underthesea**: Xử lý ngôn ngữ tự nhiên tiếng Việt
+### Main Libraries
+- **semantic_chunkers**: Semantic-based document chunking
+- **weaviate-client**: Client for connecting to Weaviate database
+- **underthesea**: Vietnamese natural language processing
 
-## Cách sử dụng
+## Usage
 
-### 1. Cấu hình hệ thống
-Chỉnh sửa `config.py` để cấu hình:
+### 1. Configure the System
+Edit `config.py` to configure:
 ```python
 from config import Config
 
 config = Config()
-# Cấu hình database, mô hình, v.v.
+# Configure database, models, etc.
 ```
 
-### 2. Khởi tạo Client
+### 2. Initialize Client
 ```python
 from client import Client
 from config import Config
 
 config = Config()
 client = Client(config)
-print(client.is_ready)  # Kiểm tra kết nối
+print(client.is_ready)  # Check connection
 ```
 
-### 3. Tạo Schema
+### 3. Create Schema
 ```python
 client.create_schema(config.cluster_name)
 ```
 
-### 4. Tải dữ liệu
+### 4. Upload Data
 ```python
 from chunking import process_data
 
@@ -101,87 +101,87 @@ chunks = process_data("path/to/corpus")
 client.upload_data(config, chunks, config.cluster_name)
 ```
 
-### 5. Truy xuất thông tin
+### 5. Retrieve Information
 ```python
 from retrieval import retrieve
 
-results = retrieve(query="Câu hỏi của bạn")
+results = retrieve(query="Your question")
 ```
 
-### 6. Tạo phản hồi
+### 6. Generate Response
 ```python
 from generation import generate
 
-response = generate(query="Câu hỏi", retrieved_docs=results)
+response = generate(query="Your question", retrieved_docs=results)
 print(response)
 ```
 
-## 🔬 Fine-tuning Mô hình
+## 🔬 Model Fine-tuning
 
 ### Embedding Model (Bi-Encoder)
-Sử dụng **Triplet Loss** để cải thiện chất lượng embedding. Mục tiêu là:
-- Đưa các cặp câu hỏi-tài liệu liên quan lại gần nhau trong không gian embedding
-- Đẩy xa các cặp không liên quan
+Uses **Triplet Loss** to improve embedding quality. Goals:
+- Bring relevant question-document pairs closer in embedding space
+- Push irrelevant pairs away
 
 ![Triplet Loss Illustration](figure/triplet_loss.png)
 
-Chạy fine-tuning: `src/finetune_pipeline/finetune_biencoder_model.ipynb`
+Run fine-tuning: `src/finetune_pipeline/finetune_biencoder_model.ipynb`
 
 ### Reranking Model (Cross-Encoder)
-Sử dụng **Multiple Negatives Ranking (MNR) Loss** để cải thiện khả năng xếp hạng độ liên quan của tài liệu.
-- Kéo các tài liệu liên quan đến gần anchor
-- Đẩy các tài liệu không liên quan ra xa
-- Cải thiện độ chính xác truy xuất và xếp hạng
+Uses **Multiple Negatives Ranking (MNR) Loss** to improve document relevance ranking.
+- Pull relevant documents closer to anchor
+- Push irrelevant documents away
+- Improve retrieval accuracy and ranking
 
 ![MNR Loss Illustration](figure/mnrloss.png)
 
-Chạy fine-tuning: `src/finetune_pipeline/finetune_crossencoder_model.ipynb`
+Run fine-tuning: `src/finetune_pipeline/finetune_crossencoder_model.ipynb`
 
-## Kiểm thử
+## Testing
 
-Chạy các notebook kiểm thử:
+Run testing notebooks:
 ```bash
 
-# Notebook chính
+# Main notebook
 jupyter notebook src/rag_pipeline/ViSecRAG.ipynb
 ```
 
-### Các module chính
+### Main Modules
 
-| Module | Chức năng |
+| Module | Function |
 |--------|----------|
-| `config.py` | Quản lý cấu hình hệ thống |
-| `client.py` | Giao tiếp với Weaviate database |
-| `chunking.py` | Chia nhỏ tài liệu theo ngữ nghĩa |
-| `retrieval.py` | Tìm kiếm thông tin liên quan |
-| `generation.py` | Tạo phản hồi từ tài liệu truy xuất |
-| `tokenization.py` | Xử lý tokenization tiếng Việt |
+| `config.py` | Manage system configuration |
+| `client.py` | Communicate with Weaviate database |
+| `chunking.py` | Semantic-based document chunking |
+| `retrieval.py` | Search for relevant information |
+| `generation.py` | Generate responses from retrieved documents |
+| `tokenization.py` | Vietnamese tokenization processing |
 
-## Ghi chú quan trọng
+## Important Notes
 
-- Đảm bảo Weaviate instance đang chạy trước khi khởi động hệ thống
-- Chuẩn bị dữ liệu corpus ở định dạng phù hợp trước khi tải lên
-- Các mô hình được fine-tune nên được lưu và tái sử dụng
+- Ensure Weaviate instance is running before starting the system
+- Prepare corpus data in appropriate format before uploading
+- Fine-tuned models should be saved and reused
 
-## 📊 Kết quả
+## 📊 Results
 
 ![Framework Architecture](figure/cross-lingual.png)
 
-- Fine-tune (contrastive) giúp cải thiện mạnh embedding đa ngôn ngữ cho tiếng Việt.
-- **vietnamese-bi-encoder** tốt nhất:
+- Fine-tuning (contrastive) significantly improves multilingual embedding quality for Vietnamese.
+- **vietnamese-bi-encoder** best results:
   - 0.9955 (margin = 0.1)
   - 0.9920 (margin = 0.15)
-- Các model khác:
+- Other models:
   - mpnet-base: 0.9825  
   - MiniLM: 0.98  
 
-So với pretrained:
+Compared to pretrained:
 - MiniLM: 0.0755 → 0.98 (~12×)
 - mpnet: 0.3465 → 0.9825 (~1.8×)
 
-- Margin lớn dần (0.3–0.4) làm giảm hiệu năng:
-  - vietnamese-bi-encoder giảm mạnh
-  - MiniLM ổn định hơn (>0.90)
+- Larger margins (0.3–0.4) decrease performance:
+  - vietnamese-bi-encoder decreases significantly
+  - MiniLM more stable (>0.90)
 
 ## 📂 Dataset
 
