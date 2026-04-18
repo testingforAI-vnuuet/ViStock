@@ -167,7 +167,7 @@ jupyter notebook src/rag_pipeline/ViSecRAG.ipynb
 
 ![Framework Architecture](figure/cross-lingual.png)
 
-- Fine-tuning (contrastive) significantly improves multilingual embedding quality for Vietnamese.
+- Fine-tuning (contrastive) significantly improves multilingual embedding quality for Vietnamese (in the Vietnamese securities domain).
 - **vietnamese-bi-encoder** best results:
   - 0.9955 (margin = 0.1)
   - 0.9920 (margin = 0.15)
